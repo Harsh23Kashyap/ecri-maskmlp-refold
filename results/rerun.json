@@ -1,0 +1,77 @@
+{
+ "label": "clean rerun",
+ "environment": "locked environment/.venv reused (no new build); worker env PATH=/usr/bin:/bin, PYTHONHASHSEED=0, OMP_NUM_THREADS=1, PYTHONDONTWRITEBYTECODE=1, python -B, PYTHONPYCACHEPREFIX set to results/rerun/no-bytecode, a path that does not exist, so no existing __pycache__ is read; the driver ran with the same two bytecode variables and -B",
+ "commands": [
+  "cd ../../toolkit && python3 -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=./results/rerun/no-bytecode ./environment/.venv/bin/python -B ./validate/rerun_clean.py run > ./results/rerun-console-2.log 2>&1",
+  "PYTHONDONTWRITEBYTECODE=1 ./environment/.venv/bin/python -B ./validate/rerun_clean.py compare"
+ ],
+ "scheduling": "3 single-thread worker processes ran concurrently; the first run ran the same worker one repetition at a time",
+ "output_dir": "results/rerun",
+ "repetitions": {
+  "first": 74,
+  "rerun": 74,
+  "nonzero_return_codes": 0
+ },
+ "compared": [
+  "<split>-<seed>.student_ids/school_ids/tx/y/fold (exact)",
+  "<split>-<seed>.<model>.accuracy (tolerance)",
+  "school.maskmlp_vs_mlp_indicator.mean_diff (tolerance)",
+  "<split>.<comparison>.verdict (exact)",
+  "<split>-<seed>.<model>.prob (exact, reported)"
+ ],
+ "excluded_fields": [
+  "seconds",
+  "receipt timings",
+  "progress timestamps"
+ ],
+ "tolerances": {
+  "per_repetition_accuracy": 0.0011,
+  "primary_mean_gap": 0.001,
+  "verdicts": "unchanged"
+ },
+ "accuracy_values_compared": 370,
+ "max_accuracy_difference": 0.0,
+ "repetitions_with_identical_probabilities": 74,
+ "primary_mean_gap": {
+  "first": 0.004995379995379992,
+  "rerun": 0.004995379995379992,
+  "difference": 0.0
+ },
+ "verdicts": {
+  "school.maskmlp_vs_mlp_indicator": {
+   "first": "inconclusive (precision floor not met)",
+   "rerun": "inconclusive (precision floor not met)"
+  },
+  "school.mechanism_all_rows_vs_labeled_only": {
+   "first": "tie",
+   "rerun": "tie"
+  },
+  "school.intervention_subgroup": {
+   "first": "inconclusive (precision floor not met)",
+   "rerun": "inconclusive (precision floor not met)"
+  },
+  "school.maskmlp_vs_xgboost": {
+   "first": "inconclusive (precision floor not met)",
+   "rerun": "inconclusive (precision floor not met)"
+  },
+  "student.maskmlp_vs_mlp_indicator": {
+   "first": "tie",
+   "rerun": "tie"
+  },
+  "student.mechanism_all_rows_vs_labeled_only": {
+   "first": "tie",
+   "rerun": "tie"
+  },
+  "student.intervention_subgroup": {
+   "first": "inconclusive (precision floor not met)",
+   "rerun": "inconclusive (precision floor not met)"
+  },
+  "student.maskmlp_vs_xgboost": {
+   "first": "inconclusive (precision floor not met)",
+   "rerun": "inconclusive (precision floor not met)"
+  }
+ },
+ "rerun_seconds": 661.6,
+ "matched": true,
+ "differences": []
+}

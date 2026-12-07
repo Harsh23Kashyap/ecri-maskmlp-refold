@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["maskmlp-refold-bench"],
+  "steps": [
+    {"name": "choose repetition A", "actions": [{"select": ["#case-a", "1005"]}], "expect": [{"text": ["#result", "Seed 1005: gap"]}, {"text": ["#card-a-title", "seed 1005"]}]},
+    {"name": "choose repetition B", "actions": [{"select": ["#case-b", "1020"]}], "expect": [{"text": ["#result", "Seed 1020: gap"]}, {"text": ["#card-b-title", "seed 1020"]}]},
+    {"name": "open the saved example", "actions": [{"click": "#open-example"}], "expect": [{"text": ["#card-a-title", "seed 1003"]}]},
+    {"name": "open the evidence list", "actions": [{"click": "details:nth-of-type(5) summary"}], "expect": [{"visible": "#evidence li"}, {"count": ["#evidence li", 16]}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 8
+}

@@ -1,0 +1,1063 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Over 37 refolded and reseeded school-split repetitions on 936 students, MaskMLP minus MLP (Indicator) word identification accuracy averaged 0.0050, with a 95% interval of -0.00003 to 0.01002.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/endpoint.json#/school/maskmlp_vs_mlp_indicator/mean_diff",
+    "results/extension/endpoint.json#/school/maskmlp_vs_mlp_indicator/ci95",
+    "results/extension-validation.json#/recomputed/primary"
+   ],
+   "display_values": [
+    "37",
+    "936",
+    "0.0050",
+    "95",
+    "0.00003",
+    "0.01002"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "By the rule sealed before the run this is inconclusive: the interval half-width, 0.00502, is above the 0.005 precision floor.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/endpoint.json#/school/maskmlp_vs_mlp_indicator/half_width",
+    "results/extension/endpoint.json#/school/maskmlp_vs_mlp_indicator/verdict",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "0.00502",
+    "0.005"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The interval contains 0 and the paper's reported gap of +0.0016 (0.6726 against 0.6710 in Table 1).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/endpoint.json#/school/maskmlp_vs_mlp_indicator/ci95",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "0",
+    "0.0016",
+    "0.6726",
+    "0.6710",
+    "1"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "MaskMLP scored higher in 22 of 37 repetitions, equal in 2 and lower in 13.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/primary/higher_equal_lower"
+   ],
+   "display_values": [
+    "22",
+    "37",
+    "2",
+    "13"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "A school-cluster bootstrap of the same gap (2,000 draws) gave -0.0013 to 0.0112.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/endpoint.json#/school/maskmlp_vs_mlp_indicator/school_bootstrap_ci95"
+   ],
+   "display_values": [
+    "2,000",
+    "2000",
+    "0.0013",
+    "0.0112"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "Mean school-split accuracies were 0.6061 for logistic regression, 0.6047 for XGBoost, 0.6133 for MLP (Indicator) and 0.6183 for MaskMLP, against 0.6119, 0.6503, 0.6710 and 0.6726 in Table 1.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/endpoint.json#/school/mean_scores",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "0.6061",
+    "0.6047",
+    "0.6133",
+    "0.6183",
+    "0.6119",
+    "0.6503",
+    "0.6710",
+    "0.6726",
+    "1"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Our three flexible models sit 0.046 to 0.058 below Table 1, outside the 0.03 tolerance written before any run; the paper does not state its optimizer, learning rate, epochs or fold seeds, so ours differ in setup.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/endpoint.json#/school/mean_scores",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "0.046",
+    "0.058",
+    "0.03",
+    "1"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "MaskMLP pre-trained on all 6,803 rows scored 0.0037 above the same model pre-trained on the 936 labeled students only (interval -0.0007 to 0.0081), a tie by the sealed rule.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/endpoint.json#/school/mechanism_all_rows_vs_labeled_only"
+   ],
+   "display_values": [
+    "6,803",
+    "6803",
+    "0.0037",
+    "936",
+    "0.0007",
+    "0.0081"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "On the student split the gap was 0.0020 (interval -0.0020 to 0.0061), a tie.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/endpoint.json#/student/maskmlp_vs_mlp_indicator"
+   ],
+   "display_values": [
+    "0.0020",
+    "0.0061"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "In the intervention subgroup (426 of 936 students) the school-split gap was 0.0037 (interval -0.0028 to 0.0102), inconclusive.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/endpoint.json#/school/intervention_subgroup"
+   ],
+   "display_values": [
+    "426",
+    "936",
+    "0.0037",
+    "0.0028",
+    "0.0102"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "Against XGBoost on the school split MaskMLP was 0.0136 higher (t interval 0.0082 to 0.0190), but the half-width of 0.0054 misses the floor and the school bootstrap interval, -0.0120 to 0.0379, contains 0.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/endpoint.json#/school/maskmlp_vs_xgboost"
+   ],
+   "display_values": [
+    "0.0136",
+    "0.0082",
+    "0.0190",
+    "0.0054",
+    "0.0120",
+    "0.0379",
+    "0"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "A separately written validator recomputed every field from the 74 raw repetition files, passed 44 of 44 checks and rejected 9 of 9 planted corruptions.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/passed",
+    "results/extension-validation.json#/checks",
+    "results/extension-validation.json#/corruption_tests"
+   ],
+   "display_values": [
+    "74",
+    "44",
+    "9"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "A clean rerun with the same seeds gave bit-identical predicted probabilities in 74 of 74 repetitions, and all 8 verdicts were unchanged.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/repetitions_with_identical_probabilities",
+    "results/rerun.json#/verdicts"
+   ],
+   "display_values": [
+    "74",
+    "8"
+   ]
+  },
+  {
+   "id": "C14",
+   "text": "Pre-training with Eq. 1 ended at a loss of 2.5e-6 to 1.7e-5 with embedding standard deviations of 0.008 to 0.078 over 74 runs, a sign of near-collapse in our reimplementation.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/pretraining_ranges/maskmlp"
+   ],
+   "display_values": [
+    "1",
+    "2.5",
+    "6",
+    "1.7",
+    "5",
+    "0.008",
+    "0.078",
+    "74"
+   ]
+  },
+  {
+   "id": "C15",
+   "text": "The paper's text does not state the sidedness of its paired t-test; with 4 degrees of freedom, t = 3.876 gives p = 0.0090 one-sided and 0.0179 two-sided.",
+   "label": "authored diagnostic",
+   "evidence": [
+    "GAP.md"
+   ],
+   "display_values": [
+    "4",
+    "3.876",
+    "0.0090",
+    "0.0179"
+   ]
+  },
+  {
+   "id": "C16",
+   "text": "Not run: the sealed recipe as one development run, the word attack task, and the TabNet, GRAPE, VIME, SCARF and LightGBM rows.",
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md",
+    "FINDINGS.md"
+   ],
+   "display_values": []
+  }
+ ],
+ "models": [
+  {
+   "key": "logreg",
+   "label": "Logistic regression"
+  },
+  {
+   "key": "xgboost",
+   "label": "XGBoost"
+  },
+  {
+   "key": "mlp_indicator",
+   "label": "MLP (Indicator)"
+  },
+  {
+   "key": "maskmlp",
+   "label": "MaskMLP"
+  },
+  {
+   "key": "maskmlp_labeled_pretrain",
+   "label": "MaskMLP, labeled-only pre-training"
+  }
+ ],
+ "primary": {
+  "split": "school",
+  "repetitions": 37,
+  "mean_diff": 0.004995379995379992,
+  "ci95": [
+   -2.6872760044706692e-05,
+   0.010017632750804691
+  ],
+  "half_width": 0.005022252755424699,
+  "verdict": "inconclusive (precision floor not met)"
+ },
+ "paper_gap": 0.0016,
+ "school_repetitions": [
+  {
+   "seed": 1000,
+   "n": 936,
+   "source": "results/extension/wid-school-1000.json",
+   "source_sha256": "2f9b24b750638b2712d1cbbe7815f3f6f1362c578ba7a6532ce86682d1552d81",
+   "accuracy": {
+    "logreg": 0.6079059829059829,
+    "xgboost": 0.6025641025641025,
+    "mlp_indicator": 0.6111111111111112,
+    "maskmlp": 0.6111111111111112,
+    "maskmlp_labeled_pretrain": 0.6121794871794872
+   },
+   "correct": {
+    "logreg": 569,
+    "xgboost": 564,
+    "mlp_indicator": 572,
+    "maskmlp": 572,
+    "maskmlp_labeled_pretrain": 573
+   },
+   "gap": 0.0
+  },
+  {
+   "seed": 1001,
+   "n": 936,
+   "source": "results/extension/wid-school-1001.json",
+   "source_sha256": "a99aab4e2afdb0386151ce1c952ca380a6be0d91e72f427e1c5420cb68f426d9",
+   "accuracy": {
+    "logreg": 0.6239316239316239,
+    "xgboost": 0.6346153846153846,
+    "mlp_indicator": 0.6121794871794872,
+    "maskmlp": 0.6271367521367521,
+    "maskmlp_labeled_pretrain": 0.6014957264957265
+   },
+   "correct": {
+    "logreg": 584,
+    "xgboost": 594,
+    "mlp_indicator": 573,
+    "maskmlp": 587,
+    "maskmlp_labeled_pretrain": 563
+   },
+   "gap": 0.014957264957264904
+  },
+  {
+   "seed": 1002,
+   "n": 936,
+   "source": "results/extension/wid-school-1002.json",
+   "source_sha256": "2eda19c5da7b3f9370bc027e1193ae26f7ddc37614ecf22a4bf05d430b03cfc1",
+   "accuracy": {
+    "logreg": 0.6143162393162394,
+    "xgboost": 0.6025641025641025,
+    "mlp_indicator": 0.6121794871794872,
+    "maskmlp": 0.6185897435897436,
+    "maskmlp_labeled_pretrain": 0.6111111111111112
+   },
+   "correct": {
+    "logreg": 575,
+    "xgboost": 564,
+    "mlp_indicator": 573,
+    "maskmlp": 579,
+    "maskmlp_labeled_pretrain": 572
+   },
+   "gap": 0.0064102564102563875
+  },
+  {
+   "seed": 1003,
+   "n": 936,
+   "source": "results/extension/wid-school-1003.json",
+   "source_sha256": "f1339e7249b66d733da96aa5241f391e235d4d0e7398015fa8c8327cd2a7d4e2",
+   "accuracy": {
+    "logreg": 0.5993589743589743,
+    "xgboost": 0.5844017094017094,
+    "mlp_indicator": 0.6036324786324786,
+    "maskmlp": 0.6079059829059829,
+    "maskmlp_labeled_pretrain": 0.5897435897435898
+   },
+   "correct": {
+    "logreg": 561,
+    "xgboost": 547,
+    "mlp_indicator": 565,
+    "maskmlp": 569,
+    "maskmlp_labeled_pretrain": 552
+   },
+   "gap": 0.004273504273504258
+  },
+  {
+   "seed": 1004,
+   "n": 936,
+   "source": "results/extension/wid-school-1004.json",
+   "source_sha256": "9e6550687859f555424765494ae57a800b4514840d6ba25ab490202d5263d729",
+   "accuracy": {
+    "logreg": 0.6047008547008547,
+    "xgboost": 0.5972222222222222,
+    "mlp_indicator": 0.6292735042735043,
+    "maskmlp": 0.6153846153846154,
+    "maskmlp_labeled_pretrain": 0.6068376068376068
+   },
+   "correct": {
+    "logreg": 566,
+    "xgboost": 559,
+    "mlp_indicator": 589,
+    "maskmlp": 576,
+    "maskmlp_labeled_pretrain": 568
+   },
+   "gap": -0.01388888888888884
+  },
+  {
+   "seed": 1005,
+   "n": 936,
+   "source": "results/extension/wid-school-1005.json",
+   "source_sha256": "21632ad545392f334750012d9abeb7cb5e03b2d13219ae07f6e3ab5698f6e13f",
+   "accuracy": {
+    "logreg": 0.6068376068376068,
+    "xgboost": 0.5886752136752137,
+    "mlp_indicator": 0.6089743589743589,
+    "maskmlp": 0.6399572649572649,
+    "maskmlp_labeled_pretrain": 0.6057692307692307
+   },
+   "correct": {
+    "logreg": 568,
+    "xgboost": 551,
+    "mlp_indicator": 570,
+    "maskmlp": 599,
+    "maskmlp_labeled_pretrain": 567
+   },
+   "gap": 0.030982905982905984
+  },
+  {
+   "seed": 1006,
+   "n": 936,
+   "source": "results/extension/wid-school-1006.json",
+   "source_sha256": "1fd2bc29e671f90cc2377bc2cbb5081625774cc7b4902a1d83249c8b12eefe9a",
+   "accuracy": {
+    "logreg": 0.6111111111111112,
+    "xgboost": 0.5811965811965812,
+    "mlp_indicator": 0.5950854700854701,
+    "maskmlp": 0.6282051282051282,
+    "maskmlp_labeled_pretrain": 0.6399572649572649
+   },
+   "correct": {
+    "logreg": 572,
+    "xgboost": 544,
+    "mlp_indicator": 557,
+    "maskmlp": 588,
+    "maskmlp_labeled_pretrain": 599
+   },
+   "gap": 0.03311965811965811
+  },
+  {
+   "seed": 1007,
+   "n": 936,
+   "source": "results/extension/wid-school-1007.json",
+   "source_sha256": "a8964c541857446fdf3e75f225841af326bc2d70d9ea3c6842c759fe6e3f4719",
+   "accuracy": {
+    "logreg": 0.6068376068376068,
+    "xgboost": 0.594017094017094,
+    "mlp_indicator": 0.6260683760683761,
+    "maskmlp": 0.6164529914529915,
+    "maskmlp_labeled_pretrain": 0.6100427350427351
+   },
+   "correct": {
+    "logreg": 568,
+    "xgboost": 556,
+    "mlp_indicator": 586,
+    "maskmlp": 577,
+    "maskmlp_labeled_pretrain": 571
+   },
+   "gap": -0.009615384615384581
+  },
+  {
+   "seed": 1008,
+   "n": 936,
+   "source": "results/extension/wid-school-1008.json",
+   "source_sha256": "020780fa22298eb2c9b998eb6e49d9d7351605636c0333b471932c17d03aa528",
+   "accuracy": {
+    "logreg": 0.592948717948718,
+    "xgboost": 0.5993589743589743,
+    "mlp_indicator": 0.594017094017094,
+    "maskmlp": 0.6228632478632479,
+    "maskmlp_labeled_pretrain": 0.6207264957264957
+   },
+   "correct": {
+    "logreg": 555,
+    "xgboost": 561,
+    "mlp_indicator": 556,
+    "maskmlp": 583,
+    "maskmlp_labeled_pretrain": 581
+   },
+   "gap": 0.028846153846153855
+  },
+  {
+   "seed": 1009,
+   "n": 936,
+   "source": "results/extension/wid-school-1009.json",
+   "source_sha256": "0d770d863bba8e222ea017639b2fb74dfd6c805810a1819dbac67bcd2a202a50",
+   "accuracy": {
+    "logreg": 0.6228632478632479,
+    "xgboost": 0.6132478632478633,
+    "mlp_indicator": 0.6346153846153846,
+    "maskmlp": 0.6121794871794872,
+    "maskmlp_labeled_pretrain": 0.6282051282051282
+   },
+   "correct": {
+    "logreg": 583,
+    "xgboost": 574,
+    "mlp_indicator": 594,
+    "maskmlp": 573,
+    "maskmlp_labeled_pretrain": 588
+   },
+   "gap": -0.022435897435897356
+  },
+  {
+   "seed": 1010,
+   "n": 936,
+   "source": "results/extension/wid-school-1010.json",
+   "source_sha256": "5682754793932d89e45744e10a1f8f5692c96e5363ad8f535eae64edc2efe378",
+   "accuracy": {
+    "logreg": 0.5950854700854701,
+    "xgboost": 0.6004273504273504,
+    "mlp_indicator": 0.6282051282051282,
+    "maskmlp": 0.6068376068376068,
+    "maskmlp_labeled_pretrain": 0.5993589743589743
+   },
+   "correct": {
+    "logreg": 557,
+    "xgboost": 562,
+    "mlp_indicator": 588,
+    "maskmlp": 568,
+    "maskmlp_labeled_pretrain": 561
+   },
+   "gap": -0.021367521367521403
+  },
+  {
+   "seed": 1011,
+   "n": 936,
+   "source": "results/extension/wid-school-1011.json",
+   "source_sha256": "ee0e4f59e2e8798e2078679448a7ac7aee6c0be79248aa888e9808fe56a54692",
+   "accuracy": {
+    "logreg": 0.6089743589743589,
+    "xgboost": 0.5993589743589743,
+    "mlp_indicator": 0.5961538461538461,
+    "maskmlp": 0.6036324786324786,
+    "maskmlp_labeled_pretrain": 0.5993589743589743
+   },
+   "correct": {
+    "logreg": 570,
+    "xgboost": 561,
+    "mlp_indicator": 558,
+    "maskmlp": 565,
+    "maskmlp_labeled_pretrain": 561
+   },
+   "gap": 0.007478632478632452
+  },
+  {
+   "seed": 1012,
+   "n": 936,
+   "source": "results/extension/wid-school-1012.json",
+   "source_sha256": "edf35e296932d72dbf11b483096ea0aabba55b9039e26e3a5dae8f51df90a192",
+   "accuracy": {
+    "logreg": 0.6111111111111112,
+    "xgboost": 0.6239316239316239,
+    "mlp_indicator": 0.6185897435897436,
+    "maskmlp": 0.6185897435897436,
+    "maskmlp_labeled_pretrain": 0.6207264957264957
+   },
+   "correct": {
+    "logreg": 572,
+    "xgboost": 584,
+    "mlp_indicator": 579,
+    "maskmlp": 579,
+    "maskmlp_labeled_pretrain": 581
+   },
+   "gap": 0.0
+  },
+  {
+   "seed": 1013,
+   "n": 936,
+   "source": "results/extension/wid-school-1013.json",
+   "source_sha256": "a1ce85dcd84b3af731b43e4c1bf73c0d18e58ce71b9a84be5cf7082ffb833693",
+   "accuracy": {
+    "logreg": 0.5982905982905983,
+    "xgboost": 0.6207264957264957,
+    "mlp_indicator": 0.6282051282051282,
+    "maskmlp": 0.6260683760683761,
+    "maskmlp_labeled_pretrain": 0.6335470085470085
+   },
+   "correct": {
+    "logreg": 560,
+    "xgboost": 581,
+    "mlp_indicator": 588,
+    "maskmlp": 586,
+    "maskmlp_labeled_pretrain": 593
+   },
+   "gap": -0.002136752136752129
+  },
+  {
+   "seed": 1014,
+   "n": 936,
+   "source": "results/extension/wid-school-1014.json",
+   "source_sha256": "5e2b661f75f0f771c42df58c9f82d9e2721aa797b1b03ead07de7f7ec5d77f17",
+   "accuracy": {
+    "logreg": 0.5972222222222222,
+    "xgboost": 0.6047008547008547,
+    "mlp_indicator": 0.6111111111111112,
+    "maskmlp": 0.6324786324786325,
+    "maskmlp_labeled_pretrain": 0.6207264957264957
+   },
+   "correct": {
+    "logreg": 559,
+    "xgboost": 566,
+    "mlp_indicator": 572,
+    "maskmlp": 592,
+    "maskmlp_labeled_pretrain": 581
+   },
+   "gap": 0.02136752136752129
+  },
+  {
+   "seed": 1015,
+   "n": 936,
+   "source": "results/extension/wid-school-1015.json",
+   "source_sha256": "38db16dd60054fa84b73efdfec5e1b2a30406816fac106665b40c0bbce089de4",
+   "accuracy": {
+    "logreg": 0.6057692307692307,
+    "xgboost": 0.6153846153846154,
+    "mlp_indicator": 0.5908119658119658,
+    "maskmlp": 0.6100427350427351,
+    "maskmlp_labeled_pretrain": 0.5982905982905983
+   },
+   "correct": {
+    "logreg": 567,
+    "xgboost": 576,
+    "mlp_indicator": 553,
+    "maskmlp": 571,
+    "maskmlp_labeled_pretrain": 560
+   },
+   "gap": 0.019230769230769273
+  },
+  {
+   "seed": 1016,
+   "n": 936,
+   "source": "results/extension/wid-school-1016.json",
+   "source_sha256": "ad122022b2826e372731ae527207e9fafd50fa08453e7b7740d6ffdf7b15cce8",
+   "accuracy": {
+    "logreg": 0.625,
+    "xgboost": 0.6175213675213675,
+    "mlp_indicator": 0.6164529914529915,
+    "maskmlp": 0.6314102564102564,
+    "maskmlp_labeled_pretrain": 0.6335470085470085
+   },
+   "correct": {
+    "logreg": 585,
+    "xgboost": 578,
+    "mlp_indicator": 577,
+    "maskmlp": 591,
+    "maskmlp_labeled_pretrain": 593
+   },
+   "gap": 0.014957264957264904
+  },
+  {
+   "seed": 1017,
+   "n": 936,
+   "source": "results/extension/wid-school-1017.json",
+   "source_sha256": "7b60c8cc9475dd89f8e4f2db458c0dba13617c434c8dbaabb427582382dec70c",
+   "accuracy": {
+    "logreg": 0.6089743589743589,
+    "xgboost": 0.6014957264957265,
+    "mlp_indicator": 0.5961538461538461,
+    "maskmlp": 0.6185897435897436,
+    "maskmlp_labeled_pretrain": 0.6356837606837606
+   },
+   "correct": {
+    "logreg": 570,
+    "xgboost": 563,
+    "mlp_indicator": 558,
+    "maskmlp": 579,
+    "maskmlp_labeled_pretrain": 595
+   },
+   "gap": 0.022435897435897467
+  },
+  {
+   "seed": 1018,
+   "n": 936,
+   "source": "results/extension/wid-school-1018.json",
+   "source_sha256": "2499e92f82a70005710b4e0299e4676a33b14fb01d27f85c97df22b708abe1a0",
+   "accuracy": {
+    "logreg": 0.6100427350427351,
+    "xgboost": 0.6047008547008547,
+    "mlp_indicator": 0.6132478632478633,
+    "maskmlp": 0.6388888888888888,
+    "maskmlp_labeled_pretrain": 0.6121794871794872
+   },
+   "correct": {
+    "logreg": 571,
+    "xgboost": 566,
+    "mlp_indicator": 574,
+    "maskmlp": 598,
+    "maskmlp_labeled_pretrain": 573
+   },
+   "gap": 0.02564102564102555
+  },
+  {
+   "seed": 1019,
+   "n": 936,
+   "source": "results/extension/wid-school-1019.json",
+   "source_sha256": "e152259784bba57ed8db1c1e20bebb1e163541cb51e12655b08feacca2aac46e",
+   "accuracy": {
+    "logreg": 0.6068376068376068,
+    "xgboost": 0.6047008547008547,
+    "mlp_indicator": 0.6143162393162394,
+    "maskmlp": 0.625,
+    "maskmlp_labeled_pretrain": 0.6121794871794872
+   },
+   "correct": {
+    "logreg": 568,
+    "xgboost": 566,
+    "mlp_indicator": 575,
+    "maskmlp": 585,
+    "maskmlp_labeled_pretrain": 573
+   },
+   "gap": 0.010683760683760646
+  },
+  {
+   "seed": 1020,
+   "n": 936,
+   "source": "results/extension/wid-school-1020.json",
+   "source_sha256": "d7894fa16e80c63c3117140de88653c824e837cc756e5332022cfba6e36c10a5",
+   "accuracy": {
+    "logreg": 0.6014957264957265,
+    "xgboost": 0.594017094017094,
+    "mlp_indicator": 0.6239316239316239,
+    "maskmlp": 0.6271367521367521,
+    "maskmlp_labeled_pretrain": 0.6324786324786325
+   },
+   "correct": {
+    "logreg": 563,
+    "xgboost": 556,
+    "mlp_indicator": 584,
+    "maskmlp": 587,
+    "maskmlp_labeled_pretrain": 592
+   },
+   "gap": 0.0032051282051281937
+  },
+  {
+   "seed": 1021,
+   "n": 936,
+   "source": "results/extension/wid-school-1021.json",
+   "source_sha256": "963b2c5519edb36f85e8740e0d37ed345a6c6e0e4c5daa81d88a385e8b15d615",
+   "accuracy": {
+    "logreg": 0.6207264957264957,
+    "xgboost": 0.6175213675213675,
+    "mlp_indicator": 0.6143162393162394,
+    "maskmlp": 0.6089743589743589,
+    "maskmlp_labeled_pretrain": 0.5950854700854701
+   },
+   "correct": {
+    "logreg": 581,
+    "xgboost": 578,
+    "mlp_indicator": 575,
+    "maskmlp": 570,
+    "maskmlp_labeled_pretrain": 557
+   },
+   "gap": -0.005341880341880434
+  },
+  {
+   "seed": 1022,
+   "n": 936,
+   "source": "results/extension/wid-school-1022.json",
+   "source_sha256": "c96511fb1fcec425ced6f6b9e8b0a47d8792cd3aaca367e1d7235104666e5942",
+   "accuracy": {
+    "logreg": 0.5993589743589743,
+    "xgboost": 0.6057692307692307,
+    "mlp_indicator": 0.6036324786324786,
+    "maskmlp": 0.6100427350427351,
+    "maskmlp_labeled_pretrain": 0.5982905982905983
+   },
+   "correct": {
+    "logreg": 561,
+    "xgboost": 567,
+    "mlp_indicator": 565,
+    "maskmlp": 571,
+    "maskmlp_labeled_pretrain": 560
+   },
+   "gap": 0.0064102564102564985
+  },
+  {
+   "seed": 1023,
+   "n": 936,
+   "source": "results/extension/wid-school-1023.json",
+   "source_sha256": "0b936cf162ad6266037d84659d2019a2fd379b6a275809602650ec51a80cc606",
+   "accuracy": {
+    "logreg": 0.6079059829059829,
+    "xgboost": 0.6068376068376068,
+    "mlp_indicator": 0.5961538461538461,
+    "maskmlp": 0.6111111111111112,
+    "maskmlp_labeled_pretrain": 0.6132478632478633
+   },
+   "correct": {
+    "logreg": 569,
+    "xgboost": 568,
+    "mlp_indicator": 558,
+    "maskmlp": 572,
+    "maskmlp_labeled_pretrain": 574
+   },
+   "gap": 0.014957264957265015
+  },
+  {
+   "seed": 1024,
+   "n": 936,
+   "source": "results/extension/wid-school-1024.json",
+   "source_sha256": "9ddad00343c479470d8887008c2650dc8be9cce9b86fe6c0f46bfeaffbdff8dd",
+   "accuracy": {
+    "logreg": 0.5876068376068376,
+    "xgboost": 0.6217948717948718,
+    "mlp_indicator": 0.6143162393162394,
+    "maskmlp": 0.6260683760683761,
+    "maskmlp_labeled_pretrain": 0.6442307692307693
+   },
+   "correct": {
+    "logreg": 550,
+    "xgboost": 582,
+    "mlp_indicator": 575,
+    "maskmlp": 586,
+    "maskmlp_labeled_pretrain": 603
+   },
+   "gap": 0.01175213675213671
+  },
+  {
+   "seed": 1025,
+   "n": 936,
+   "source": "results/extension/wid-school-1025.json",
+   "source_sha256": "034c30f490fe5630e95c445577b9602cc4ab5229b204099693e294d19987da08",
+   "accuracy": {
+    "logreg": 0.6004273504273504,
+    "xgboost": 0.6036324786324786,
+    "mlp_indicator": 0.625,
+    "maskmlp": 0.6121794871794872,
+    "maskmlp_labeled_pretrain": 0.592948717948718
+   },
+   "correct": {
+    "logreg": 562,
+    "xgboost": 565,
+    "mlp_indicator": 585,
+    "maskmlp": 573,
+    "maskmlp_labeled_pretrain": 555
+   },
+   "gap": -0.012820512820512775
+  },
+  {
+   "seed": 1026,
+   "n": 936,
+   "source": "results/extension/wid-school-1026.json",
+   "source_sha256": "cc474f63a2ceb88318b276b415cf84d026164c53b05d63f39ee3367b503f1913",
+   "accuracy": {
+    "logreg": 0.5886752136752137,
+    "xgboost": 0.5908119658119658,
+    "mlp_indicator": 0.6217948717948718,
+    "maskmlp": 0.6121794871794872,
+    "maskmlp_labeled_pretrain": 0.6047008547008547
+   },
+   "correct": {
+    "logreg": 551,
+    "xgboost": 553,
+    "mlp_indicator": 582,
+    "maskmlp": 573,
+    "maskmlp_labeled_pretrain": 566
+   },
+   "gap": -0.009615384615384581
+  },
+  {
+   "seed": 1027,
+   "n": 936,
+   "source": "results/extension/wid-school-1027.json",
+   "source_sha256": "fdf0504523cb82fb27b145b476739d4ed520aa32b5eba53c0191a7a863eaea4f",
+   "accuracy": {
+    "logreg": 0.6025641025641025,
+    "xgboost": 0.6228632478632479,
+    "mlp_indicator": 0.5972222222222222,
+    "maskmlp": 0.6143162393162394,
+    "maskmlp_labeled_pretrain": 0.6175213675213675
+   },
+   "correct": {
+    "logreg": 564,
+    "xgboost": 583,
+    "mlp_indicator": 559,
+    "maskmlp": 575,
+    "maskmlp_labeled_pretrain": 578
+   },
+   "gap": 0.017094017094017144
+  },
+  {
+   "seed": 1028,
+   "n": 936,
+   "source": "results/extension/wid-school-1028.json",
+   "source_sha256": "992f6c77346536a812bc4c58863c4d3247a3173147967d72401838b336cf29d9",
+   "accuracy": {
+    "logreg": 0.6036324786324786,
+    "xgboost": 0.6164529914529915,
+    "mlp_indicator": 0.6089743589743589,
+    "maskmlp": 0.6175213675213675,
+    "maskmlp_labeled_pretrain": 0.6196581196581197
+   },
+   "correct": {
+    "logreg": 565,
+    "xgboost": 577,
+    "mlp_indicator": 570,
+    "maskmlp": 578,
+    "maskmlp_labeled_pretrain": 580
+   },
+   "gap": 0.008547008547008628
+  },
+  {
+   "seed": 1029,
+   "n": 936,
+   "source": "results/extension/wid-school-1029.json",
+   "source_sha256": "5c29572e351764bcf79a541858334a380940a7833de81151336c1a3896fc1064",
+   "accuracy": {
+    "logreg": 0.6164529914529915,
+    "xgboost": 0.6143162393162394,
+    "mlp_indicator": 0.6132478632478633,
+    "maskmlp": 0.6207264957264957,
+    "maskmlp_labeled_pretrain": 0.6121794871794872
+   },
+   "correct": {
+    "logreg": 577,
+    "xgboost": 575,
+    "mlp_indicator": 574,
+    "maskmlp": 581,
+    "maskmlp_labeled_pretrain": 573
+   },
+   "gap": 0.007478632478632452
+  },
+  {
+   "seed": 1030,
+   "n": 936,
+   "source": "results/extension/wid-school-1030.json",
+   "source_sha256": "eaffbdc22a287a40b1d15c2d959111b9970e72c9997a709cd2693496c79f6377",
+   "accuracy": {
+    "logreg": 0.5950854700854701,
+    "xgboost": 0.6089743589743589,
+    "mlp_indicator": 0.6164529914529915,
+    "maskmlp": 0.6175213675213675,
+    "maskmlp_labeled_pretrain": 0.6239316239316239
+   },
+   "correct": {
+    "logreg": 557,
+    "xgboost": 570,
+    "mlp_indicator": 577,
+    "maskmlp": 578,
+    "maskmlp_labeled_pretrain": 584
+   },
+   "gap": 0.0010683760683760646
+  },
+  {
+   "seed": 1031,
+   "n": 936,
+   "source": "results/extension/wid-school-1031.json",
+   "source_sha256": "149dba23f4d4eaa4b87ada0eab4e91ca609de744dfa5d516e324c248f0253183",
+   "accuracy": {
+    "logreg": 0.5993589743589743,
+    "xgboost": 0.5822649572649573,
+    "mlp_indicator": 0.6164529914529915,
+    "maskmlp": 0.6036324786324786,
+    "maskmlp_labeled_pretrain": 0.6217948717948718
+   },
+   "correct": {
+    "logreg": 561,
+    "xgboost": 545,
+    "mlp_indicator": 577,
+    "maskmlp": 565,
+    "maskmlp_labeled_pretrain": 582
+   },
+   "gap": -0.012820512820512886
+  },
+  {
+   "seed": 1032,
+   "n": 936,
+   "source": "results/extension/wid-school-1032.json",
+   "source_sha256": "2828a4c70c5302914d89d1f739c7d81546d6cf32ed3f5a53202dad0b051c1551",
+   "accuracy": {
+    "logreg": 0.6089743589743589,
+    "xgboost": 0.6047008547008547,
+    "mlp_indicator": 0.6282051282051282,
+    "maskmlp": 0.6506410256410257,
+    "maskmlp_labeled_pretrain": 0.625
+   },
+   "correct": {
+    "logreg": 570,
+    "xgboost": 566,
+    "mlp_indicator": 588,
+    "maskmlp": 609,
+    "maskmlp_labeled_pretrain": 585
+   },
+   "gap": 0.022435897435897467
+  },
+  {
+   "seed": 1033,
+   "n": 936,
+   "source": "results/extension/wid-school-1033.json",
+   "source_sha256": "3d847d2687a329718e36bf89e4e59843ca86ddf40d79145647fe7ac7022e921d",
+   "accuracy": {
+    "logreg": 0.6132478632478633,
+    "xgboost": 0.6143162393162394,
+    "mlp_indicator": 0.6132478632478633,
+    "maskmlp": 0.6036324786324786,
+    "maskmlp_labeled_pretrain": 0.6143162393162394
+   },
+   "correct": {
+    "logreg": 574,
+    "xgboost": 575,
+    "mlp_indicator": 574,
+    "maskmlp": 565,
+    "maskmlp_labeled_pretrain": 575
+   },
+   "gap": -0.009615384615384692
+  },
+  {
+   "seed": 1034,
+   "n": 936,
+   "source": "results/extension/wid-school-1034.json",
+   "source_sha256": "19cd9dcc39449f0958f71260c47a60ce4c5fd318928ca682d36c64a761771e5f",
+   "accuracy": {
+    "logreg": 0.6111111111111112,
+    "xgboost": 0.5779914529914529,
+    "mlp_indicator": 0.6185897435897436,
+    "maskmlp": 0.6164529914529915,
+    "maskmlp_labeled_pretrain": 0.6196581196581197
+   },
+   "correct": {
+    "logreg": 572,
+    "xgboost": 541,
+    "mlp_indicator": 579,
+    "maskmlp": 577,
+    "maskmlp_labeled_pretrain": 580
+   },
+   "gap": -0.002136752136752129
+  },
+  {
+   "seed": 1035,
+   "n": 936,
+   "source": "results/extension/wid-school-1035.json",
+   "source_sha256": "38ee20207eea799440acc39744ba21f61309a1a91e1c382a3e4f07133543ab0c",
+   "accuracy": {
+    "logreg": 0.6143162393162394,
+    "xgboost": 0.6004273504273504,
+    "mlp_indicator": 0.6207264957264957,
+    "maskmlp": 0.6025641025641025,
+    "maskmlp_labeled_pretrain": 0.6100427350427351
+   },
+   "correct": {
+    "logreg": 575,
+    "xgboost": 562,
+    "mlp_indicator": 581,
+    "maskmlp": 564,
+    "maskmlp_labeled_pretrain": 571
+   },
+   "gap": -0.01816239316239321
+  },
+  {
+   "seed": 1036,
+   "n": 936,
+   "source": "results/extension/wid-school-1036.json",
+   "source_sha256": "10fc0bf406e8a7b606c21e2c4a4a45ab42c5651f30a0dc9a5065053c3ffb820e",
+   "accuracy": {
+    "logreg": 0.5950854700854701,
+    "xgboost": 0.6004273504273504,
+    "mlp_indicator": 0.6196581196581197,
+    "maskmlp": 0.6111111111111112,
+    "maskmlp_labeled_pretrain": 0.6047008547008547
+   },
+   "correct": {
+    "logreg": 557,
+    "xgboost": 562,
+    "mlp_indicator": 580,
+    "maskmlp": 572,
+    "maskmlp_labeled_pretrain": 566
+   },
+   "gap": -0.008547008547008517
+  }
+ ],
+ "saved_example": 1003,
+ "compare_default": 1009,
+ "data_sha256": "a015b3d0618c514188c41d6c5de7190dc13a76a6352ffdeedab1976818030703"
+}

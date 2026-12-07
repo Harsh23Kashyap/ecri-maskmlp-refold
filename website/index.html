@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>MaskMLP over refolded cross-validation: an ECRI word identification study</title>
+  <meta name="description" content="Does MaskMLP's lead over MLP (Indicator) in the ECRI reading benchmark hold when the folds and training seeds change? 37 repetitions, with each one open for inspection.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The page needs data.json from the same folder; check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <header class="lead">
+        <div class="lead-text">
+          <p class="kicker">An independent study of Shangguan et al., NeurIPS 2024 Datasets and Benchmarks</p>
+          <h1>Does MaskMLP's lead over MLP (Indicator) hold when the folds and seeds change?</h1>
+          <h2 class="tag">The paper's result: school split, Table 1</h2>
+          <p class="paper-says">Table 1 puts MaskMLP 0.0016 above MLP (Indicator) in word identification accuracy on the school split, 0.6726 against 0.6710, from one 5-fold assignment.</p>
+          <div class="finding">
+            <h2 class="tag">Our result: school split, 37 repetitions</h2>
+            <p data-claim="C1"></p>
+            <p data-claim="C2"></p>
+          </div>
+          <h2 class="tag">Control: school split, mean accuracy over 37 repetitions</h2>
+          <dl class="pair-list control">
+            <dt>MLP (Indicator)</dt><dd><span class="fig">0.6133</span> mean school-split accuracy, the same network without pre-training</dd>
+            <dt>MaskMLP</dt><dd><span class="fig">0.6183</span> mean school-split accuracy</dd>
+          </dl>
+        </div>
+        <div class="lead-side">
+        <figure class="record" aria-labelledby="record-title">
+          <h2 id="record-title" class="figure-title">School split: MaskMLP minus MLP (Indicator), one dot per repetition</h2>
+          <div class="scroll-region" role="region" aria-label="Dot record of the 37 school-split repetition gaps" tabindex="0">
+            <svg id="dot-record" viewBox="0 0 640 300" role="img" aria-labelledby="record-title record-desc"></svg>
+          </div>
+          <figcaption id="record-desc">
+            <span class="key key-band" aria-hidden="true"></span> 95% t interval of the mean gap, -0.00003 to 0.01002, with the mean, 0.0050, as the line inside it.
+            <span class="key key-paper" aria-hidden="true"></span> The paper's +0.0016.
+            <span class="key key-ring" aria-hidden="true"></span> Repetitions open on the bench.
+            <span data-claim="C4"></span>
+          </figcaption>
+        </figure>
+        <div class="example">
+          <h2 class="tag">Saved example: one school-split repetition</h2>
+          <p id="saved-example"></p>
+          <button id="open-example" type="button" class="primary">Open this repetition on the bench</button>
+        </div>
+        </div>
+      </header>
+
+      <section class="half" aria-labelledby="paper-title">
+        <h2 id="paper-title" class="ruled">The paper: ECRI and MaskMLP</h2>
+        <div class="columns">
+          <div>
+            <h3>What it set out to do</h3>
+            <p>Shangguan, Huang, Ohn-Bar, Ozernov-Palchik, Kosty, Stoolmiller and Fien released ECRI, a public dataset of early-grade students with start-of-year reading measures and classroom features. They benchmark models that predict whether a student's gain on a word identification test beats the average gain of the control group, and propose MaskMLP for this task.</p>
+            <h3>Its method in plain terms</h3>
+            <p>MaskMLP first pre-trains its encoder on the inputs of every row, labeled or not. It hides a random share of each row's observed measures and trains the encoder so the row with hidden entries maps to nearly the same embedding as the full row (Eq. 1, one minus their cosine similarity). The encoder is then fine-tuned on the labeled students. MLP (Indicator) is the same kind of network trained on the labeled students only, with missing values coded by a fixed indicator value.</p>
+          </div>
+          <div>
+            <h3>What we reproduced, school split, and how close we came</h3>
+            <p>Replicated: the four Table 1 rows for word identification, rebuilt from the paper's description because the authors release no code.</p>
+            <div class="scroll-region" role="region" aria-label="Mean school-split accuracy, ours against Table 1" tabindex="0">
+              <table>
+                <caption>Mean school-split accuracy over our 37 repetitions, against Table 1</caption>
+                <thead><tr><th scope="col">Model</th><th scope="col">Ours</th><th scope="col">Table 1</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Logistic regression</th><td>0.6061</td><td>0.6119</td></tr>
+                  <tr><th scope="row">XGBoost</th><td>0.6047</td><td>0.6503</td></tr>
+                  <tr><th scope="row">MLP (Indicator)</th><td>0.6133</td><td>0.6710</td></tr>
+                  <tr><th scope="row">MaskMLP</th><td>0.6183</td><td>0.6726</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p data-claim="C6"></p>
+            <p data-claim="C7"></p>
+            <h3>How the paper tested the gap</h3>
+            <p data-claim="C15"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="half" aria-labelledby="ours-title">
+        <h2 id="ours-title" class="ruled">Our study: 37 refolded and reseeded repetitions per split</h2>
+        <p class="statement">Extended and measured: the Table 1 comparison of MaskMLP and MLP (Indicator), repeated with fresh 5-fold assignments and training seeds, under a verdict rule sealed before the run.</p>
+        <div class="columns">
+          <div>
+            <h3>School split: MaskMLP against MLP (Indicator), 37 repetitions</h3>
+            <p data-claim="C1"></p>
+            <p data-claim="C2"></p>
+            <p data-claim="C3"></p>
+            <p data-claim="C4"></p>
+            <p data-claim="C5"></p>
+            <h3>School split: pre-training on all 6,803 rows against the 936 labeled students only</h3>
+            <p data-claim="C8"></p>
+            <h3>School split, intervention subgroup: 426 of 936 students</h3>
+            <p data-claim="C10"></p>
+            <h3>School split: MaskMLP against XGBoost</h3>
+            <p data-claim="C11"></p>
+          </div>
+          <div>
+            <h3>Student split: MaskMLP against MLP (Indicator), 37 repetitions</h3>
+            <p data-claim="C9"></p>
+            <h3>Both splits: validation and clean rerun of all 74 repetitions</h3>
+            <p data-claim="C12"></p>
+            <p data-claim="C13"></p>
+            <h3>Both splits: pre-training diagnostic over 74 runs</h3>
+            <p data-claim="C14"></p>
+            <h3>Not run</h3>
+            <p data-claim="C16"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bench" id="bench" aria-labelledby="bench-title">
+        <h2 id="bench-title" class="ruled">Repetition bench: school split, 37 repetitions</h2>
+        <p class="statement">What the application does: it opens any stored school-split repetition, shows each model's accuracy on the 936 students, compares it with a second repetition and downloads the pair with its provenance. It runs no model; every value comes from the validated repetition files.</p>
+        <div class="bench-controls">
+          <label for="case-a">Repetition A</label>
+          <select id="case-a"></select>
+          <label for="case-b">Compare with B</label>
+          <select id="case-b"></select>
+        </div>
+        <p id="result" class="result" aria-live="polite"></p>
+        <div class="cases">
+          <article class="case" id="card-a" aria-labelledby="card-a-title"></article>
+          <article class="case" id="card-b" aria-labelledby="card-b-title"></article>
+        </div>
+        <div class="bench-actions">
+          <button id="export" type="button" class="primary">Download this comparison</button>
+          <button id="play" type="button">Step through every repetition</button>
+          <button id="pause" type="button" hidden>Pause</button>
+          <span id="playstate" class="muted">stopped</span>
+        </div>
+        <p class="muted small">The download includes the package version, the data hash and claim ids C1, C2 and C4. The checker in website/tools/check_export.py accepts it only when every value matches the stored data.</p>
+      </section>
+
+      <section class="more" aria-labelledby="more-title">
+        <h2 id="more-title" class="ruled">Details</h2>
+        <details>
+          <summary>Application: how the bench works</summary>
+          <p>Each repetition is one fresh 5-fold assignment with its own training seeds. The bench reads the stored accuracy of each model in that repetition and the number of the 936 students it got right, then shows the MaskMLP minus MLP (Indicator) gap. Repetition A opens on the saved example, the repetition whose gap is nearest the mean; B opens on the repetition with the lowest gap. Your two choices are kept in this browser only, when storage is allowed.</p>
+        </details>
+        <details>
+          <summary>Extension: the sealed protocol</summary>
+          <p>Before the evaluation run, PROTOCOL.md fixed the cohort, the models, the number of repetitions, the verdict rule and the precision floor, and its hash was recorded in results/freeze.json. The verdict is read only from the school-split interval of MaskMLP minus MLP (Indicator); every other comparison is descriptive.</p>
+        </details>
+        <details>
+          <summary>Reproduction: where our setup differs from the paper</summary>
+          <p>The paper does not state its optimizer, learning rate, epochs, batch size or fold seeds, so ours are our choices. The design combines one development attempt's XGBoost settings with another attempt's network settings, and that choice was made after seeing development test folds; the evaluation used fresh seeds. We read the shortfall against Table 1 as a difference in setup and make no claim about the paper's absolute levels.</p>
+        </details>
+        <details>
+          <summary>Methods and limits</summary>
+          <p>The evaluation cohort is the students with both targets and all eight reading measures present. Pre-training sees the inputs of every row, test-fold rows included, as the paper does, but no labels. The interval covers fold and seed variation for these 936 students, not new students or schools; the school-cluster bootstrap is the only between-school check. This is our reimplementation, not the authors' pipeline, and timings are not reported because other jobs shared the machine.</p>
+        </details>
+        <details>
+          <summary>Evidence behind each claim</summary>
+          <ul id="evidence" class="evidence"></ul>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Paper: Shangguan, Huang, Ohn-Bar, Ozernov-Palchik, Kosty, Stoolmiller and Fien, "Scalable Early Childhood Reading Performance Prediction", NeurIPS 2024 Datasets and Benchmarks, <a href="https://arxiv.org/abs/2412.10401">arXiv</a>, <a href="https://doi.org/10.52202/079017-2337">DOI</a>.</li>
+            <li>Data: the ECRI dataset, <a href="https://github.com/ecri-data/ECRI-Dataset">github.com/ecri-data/ECRI-Dataset</a> at commit 7168d48d463ae92e58132d4c000611569cb59bba, licensed CC BY-NC-SA 4.0. This page shows only aggregate accuracies per repetition, no student records.</li>
+            <li>Design review: the list of signs from unslop by Damir Sokolovsky (CC BY 4.0), used to check this page.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Scalable Early Childhood Reading Performance Prediction"; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

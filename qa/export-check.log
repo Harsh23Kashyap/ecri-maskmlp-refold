@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/maskmlp-refold-seed-1003-vs-1009.json"
+exit 0
+export check PASS (seeds 1003 and 1009)
+

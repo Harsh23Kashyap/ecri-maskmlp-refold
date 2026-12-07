@@ -1,0 +1,162 @@
+{
+ "slice": "wid, school split, fold seeds 0-2",
+ "n": 936,
+ "per_seed": {
+  "0": {
+   "logreg": {
+    "accuracy": 0.6014957264957265,
+    "ap": 0.6257328082040627
+   },
+   "xgboost": {
+    "accuracy": 0.5651709401709402,
+    "ap": 0.6085754620010163
+   },
+   "mlp_indicator": {
+    "accuracy": 0.6068376068376068,
+    "ap": 0.5810920054912299
+   },
+   "maskmlp": {
+    "accuracy": 0.6324786324786325,
+    "ap": 0.6240596062566671
+   },
+   "maskmlp_labeled_pretrain": {
+    "accuracy": 0.6271367521367521,
+    "ap": 0.6149010109309911
+   }
+  },
+  "1": {
+   "logreg": {
+    "accuracy": 0.6175213675213675,
+    "ap": 0.659528564632115
+   },
+   "xgboost": {
+    "accuracy": 0.5747863247863247,
+    "ap": 0.6248805722223666
+   },
+   "mlp_indicator": {
+    "accuracy": 0.6047008547008547,
+    "ap": 0.6367519059910446
+   },
+   "maskmlp": {
+    "accuracy": 0.6228632478632479,
+    "ap": 0.6259991414012998
+   },
+   "maskmlp_labeled_pretrain": {
+    "accuracy": 0.6100427350427351,
+    "ap": 0.6190495471824191
+   }
+  },
+  "2": {
+   "logreg": {
+    "accuracy": 0.5950854700854701,
+    "ap": 0.6333263586074742
+   },
+   "xgboost": {
+    "accuracy": 0.5737179487179487,
+    "ap": 0.6076514446274959
+   },
+   "mlp_indicator": {
+    "accuracy": 0.6079059829059829,
+    "ap": 0.6207096856956242
+   },
+   "maskmlp": {
+    "accuracy": 0.6047008547008547,
+    "ap": 0.6172509855193983
+   },
+   "maskmlp_labeled_pretrain": {
+    "accuracy": 0.6132478632478633,
+    "ap": 0.6211604341221367
+   }
+  }
+ },
+ "mean": {
+  "logreg": {
+   "accuracy": 0.6047008547008547,
+   "ap": 0.6395292438145507
+  },
+  "xgboost": {
+   "accuracy": 0.5712250712250712,
+   "ap": 0.6137024929502929
+  },
+  "mlp_indicator": {
+   "accuracy": 0.6064814814814814,
+   "ap": 0.6128511990592996
+  },
+  "maskmlp": {
+   "accuracy": 0.6200142450142451,
+   "ap": 0.6224365777257884
+  },
+  "maskmlp_labeled_pretrain": {
+   "accuracy": 0.6168091168091169,
+   "ap": 0.6183703307451823
+  }
+ },
+ "seconds_per_repetition": [
+  16.15,
+  11.19,
+  11.01
+ ],
+ "pretrain": {
+  "0": {
+   "maskmlp": {
+    "rows": 6803,
+    "final_loss": 6.810742888774257e-06,
+    "embedding_sd": 0.015490801073610783
+   },
+   "maskmlp_labeled_pretrain": {
+    "rows": 936,
+    "final_loss": 0.00029633159283548594,
+    "embedding_sd": 0.006483867298811674
+   }
+  },
+  "1": {
+   "maskmlp": {
+    "rows": 6803,
+    "final_loss": 1.4410537687581382e-06,
+    "embedding_sd": 0.04178570955991745
+   },
+   "maskmlp_labeled_pretrain": {
+    "rows": 936,
+    "final_loss": 0.0003196685865987092,
+    "embedding_sd": 0.007941685616970062
+   }
+  },
+  "2": {
+   "maskmlp": {
+    "rows": 6803,
+    "final_loss": 2.724378191487631e-06,
+    "embedding_sd": 0.045146651566028595
+   },
+   "maskmlp_labeled_pretrain": {
+    "rows": 936,
+    "final_loss": 0.0003443818131927401,
+    "embedding_sd": 0.007630100008100271
+   }
+  }
+ },
+ "paired_maskmlp_vs_mlp_indicator": {
+  "a": "maskmlp",
+  "b": "mlp_indicator",
+  "repetitions": 3,
+  "mean_diff": 0.013532763532763559,
+  "sd_diff": 0.014969978316939967,
+  "ci95": [
+   -0.023654724147970915,
+   0.05072025121349803
+  ],
+  "half_width": 0.037187487680734474,
+  "share_positive": 0.6666666666666666,
+  "diffs": [
+   0.02564102564102566,
+   0.01816239316239321,
+   -0.0032051282051281937
+  ],
+  "discordant_median": 159.0,
+  "school_bootstrap_ci95": [
+   -0.0025437188080565795,
+   0.029762416134838807
+  ],
+  "verdict": "inconclusive (precision floor not met)"
+ },
+ "repetitions_needed_at_dev_sd": 37
+}

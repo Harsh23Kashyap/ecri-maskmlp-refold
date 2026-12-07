@@ -1,0 +1,65 @@
+{
+  "paper": {
+    "title": "Scalable Early Childhood Reading Performance Prediction",
+    "version": "arXiv 2412.10401v1",
+    "url": "https://arxiv.org/abs/2412.10401",
+    "pdf_sha256": "d3b3c8de9a641e597d2160cde76fc3439d0b6be0cd879c3e931945473b2d3b54"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2 Related Work",
+    "3 Dataset",
+    "4 Method",
+    "5 Experiments",
+    "5.1 Results",
+    "6 Limitations",
+    "7 Conclusion and Future Work"
+  ],
+  "pages_total": 17,
+  "pages_read": 10,
+  "pages_skimmed": 7,
+  "pages_skimmed_detail": "pages 11 to 17: references, NeurIPS checklist, datasheet section 9, appendix Tables 3 to 5 and Figures 5 and 6 (first lines and keyword search only; nothing is claimed from them except the checklist answers on compute, error bars and license, which were read in full)",
+  "figures_total": 6,
+  "figures_inspected": [
+    "Figure 1 (page 5, method diagram, from extracted text and caption)",
+    "Figure 2 (page 7, quantile breakdown bar chart, rendered page image; bars carry no value labels)",
+    "Figure 3 (page 8, t-SNE embeddings, caption and panel labels from text)",
+    "Figure 4 (page 8, feature importance, from extracted text and caption)"
+  ],
+  "tables_total": 5,
+  "tables_inspected": [
+    "Table 1 (page 7, main results, rendered page image and extracted text)",
+    "Table 2 (page 9, subgroup breakdown, extracted text)"
+  ],
+  "code": {
+    "repo": "https://github.com/ecri-data/ECRI-Dataset",
+    "commit": "7168d48d463ae92e58132d4c000611569cb59bba",
+    "license": "CC BY-NC-SA 4.0",
+    "files_read": [
+      {"path": "README.md", "lines": 77},
+      {"path": "LICENSE", "lines": 12},
+      {"path": "ECRI/ECRIDataSet.csv", "lines": 6804},
+      {"path": "ECRI/ECRIRawData.csv", "lines": 1},
+      {"path": "ECRI/MetaData.csv", "lines": 1}
+    ]
+  },
+  "excluded": [
+    {"path": "ECRI/ECRIRawData.csv", "reason": "raw longitudinal waves; Table 1 uses the processed ECRIDataSet.csv, so only the header was read"},
+    {"path": "ECRI.zip", "reason": "holds the same three CSVs as ECRI/ (listing checked)"},
+    {"path": "ECRI_croissant.json", "reason": "metadata only; first 1,200 bytes read"},
+    {"path": "assets/", "reason": "README figures, not part of the reproduced result"},
+    {"path": "LICENSE lines 13 to 360", "reason": "standard CC BY-NC-SA 4.0 legal text; the license name was confirmed by keyword search over the whole file"}
+  ],
+  "open_questions": [
+    "The README and the paper say code is released, but commit 7168d48 holds no model or training code. MaskMLP must be reimplemented from Sections 4.2 and 5.",
+    "ECRIDataSet.csv has 6,803 rows and 946 rows with both targets; the paper reports 6,916 students. How the 946 labeled rows relate to the evaluation set in Table 1 is not stated.",
+    "Section 5 says group k-fold with k = 5 grouped by student and school ID. Fold seeds and the exact grouping for the student split (one row per student) are not given.",
+    "Section 5 defines AUC as area under the precision-recall curve; which estimator (average precision or trapezoidal PR area) is not stated.",
+    "Optimizer, learning rate, epochs and batch size for the MLP models are not in the main text; the paper points to the supplement for ablations.",
+    "No error bars: the checklist answers No and points to 5-fold cross-validation. With about 189 test students per fold, several Table 1 gaps are under 0.01.",
+    "The paper's checklist says CC BY-NC; the repository LICENSE file is CC BY-NC-SA 4.0. The LICENSE file is taken as binding.",
+    "Section 4.1 says d = 16 inputs. The README parameter table lists exactly 16 variables, which likely are the inputs; this is an inference, not stated."
+  ]
+}

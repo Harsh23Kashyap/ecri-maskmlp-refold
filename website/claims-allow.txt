@@ -1,0 +1,46 @@
+# Structural numbers on the page that are not results. Tokens are written the way the claims scan extracts them.
+# 2024: the paper's venue year, NeurIPS 2024 Datasets and Benchmarks.
+2024
+# 4.0: the license versions in CC BY-NC-SA 4.0 and CC BY 4.0.
+4.0
+# Axis ticks of the dot record (drawn by script from data.json).
+0.02
+0.04
+# Seed identifiers of the 37 evaluation repetitions, shown on the bench; identifiers, not measurements.
+1000
+1001
+1002
+1003
+1004
+1005
+1006
+1007
+1008
+1009
+1010
+1011
+1012
+1013
+1014
+1015
+1016
+1017
+1018
+1019
+1020
+1021
+1022
+1023
+1024
+1025
+1026
+1027
+1028
+1029
+1030
+1031
+1032
+1033
+1034
+1035
+1036

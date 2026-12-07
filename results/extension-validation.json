@@ -1,0 +1,639 @@
+{
+ "label": "separately implemented local validation",
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "PROTOCOL.md": "b814cc7db215b0f16f1451f3ff0ed25c4462e03263d3ba9faf0e99d5fb8ec510",
+  "results/freeze.json": "a7b68eafd7d34d28c9601e880545a6e725d25a1d07c93571287b03239351c757",
+  "results/extension-run.json": "e8f699287982d508cec78af3f3a3aa384583e13fdd8633f6366603f6b09b7dca",
+  "results/extension/endpoint.json": "35f9a38b628aefc6529e3ece1500b0dd840dded8f88cf4e91c2c783dadd9dbfd",
+  "results/extension/progress.jsonl": "124a8b93b21320aaab56ce36561072c54c848c769c498db41d064ea977881bdd",
+  "private/upstream/ECRI-Dataset/ECRI/ECRIDataSet.csv": "1883c5796132cfb524cf691d9dc0461ad535239c0cfb720efa0da4c1254e58fc",
+  "results/extension/wid-school-1000.json": "2f9b24b750638b2712d1cbbe7815f3f6f1362c578ba7a6532ce86682d1552d81",
+  "results/extension/wid-school-1001.json": "a99aab4e2afdb0386151ce1c952ca380a6be0d91e72f427e1c5420cb68f426d9",
+  "results/extension/wid-school-1002.json": "2eda19c5da7b3f9370bc027e1193ae26f7ddc37614ecf22a4bf05d430b03cfc1",
+  "results/extension/wid-school-1003.json": "f1339e7249b66d733da96aa5241f391e235d4d0e7398015fa8c8327cd2a7d4e2",
+  "results/extension/wid-school-1004.json": "9e6550687859f555424765494ae57a800b4514840d6ba25ab490202d5263d729",
+  "results/extension/wid-school-1005.json": "21632ad545392f334750012d9abeb7cb5e03b2d13219ae07f6e3ab5698f6e13f",
+  "results/extension/wid-school-1006.json": "1fd2bc29e671f90cc2377bc2cbb5081625774cc7b4902a1d83249c8b12eefe9a",
+  "results/extension/wid-school-1007.json": "a8964c541857446fdf3e75f225841af326bc2d70d9ea3c6842c759fe6e3f4719",
+  "results/extension/wid-school-1008.json": "020780fa22298eb2c9b998eb6e49d9d7351605636c0333b471932c17d03aa528",
+  "results/extension/wid-school-1009.json": "0d770d863bba8e222ea017639b2fb74dfd6c805810a1819dbac67bcd2a202a50",
+  "results/extension/wid-school-1010.json": "5682754793932d89e45744e10a1f8f5692c96e5363ad8f535eae64edc2efe378",
+  "results/extension/wid-school-1011.json": "ee0e4f59e2e8798e2078679448a7ac7aee6c0be79248aa888e9808fe56a54692",
+  "results/extension/wid-school-1012.json": "edf35e296932d72dbf11b483096ea0aabba55b9039e26e3a5dae8f51df90a192",
+  "results/extension/wid-school-1013.json": "a1ce85dcd84b3af731b43e4c1bf73c0d18e58ce71b9a84be5cf7082ffb833693",
+  "results/extension/wid-school-1014.json": "5e2b661f75f0f771c42df58c9f82d9e2721aa797b1b03ead07de7f7ec5d77f17",
+  "results/extension/wid-school-1015.json": "38db16dd60054fa84b73efdfec5e1b2a30406816fac106665b40c0bbce089de4",
+  "results/extension/wid-school-1016.json": "ad122022b2826e372731ae527207e9fafd50fa08453e7b7740d6ffdf7b15cce8",
+  "results/extension/wid-school-1017.json": "7b60c8cc9475dd89f8e4f2db458c0dba13617c434c8dbaabb427582382dec70c",
+  "results/extension/wid-school-1018.json": "2499e92f82a70005710b4e0299e4676a33b14fb01d27f85c97df22b708abe1a0",
+  "results/extension/wid-school-1019.json": "e152259784bba57ed8db1c1e20bebb1e163541cb51e12655b08feacca2aac46e",
+  "results/extension/wid-school-1020.json": "d7894fa16e80c63c3117140de88653c824e837cc756e5332022cfba6e36c10a5",
+  "results/extension/wid-school-1021.json": "963b2c5519edb36f85e8740e0d37ed345a6c6e0e4c5daa81d88a385e8b15d615",
+  "results/extension/wid-school-1022.json": "c96511fb1fcec425ced6f6b9e8b0a47d8792cd3aaca367e1d7235104666e5942",
+  "results/extension/wid-school-1023.json": "0b936cf162ad6266037d84659d2019a2fd379b6a275809602650ec51a80cc606",
+  "results/extension/wid-school-1024.json": "9ddad00343c479470d8887008c2650dc8be9cce9b86fe6c0f46bfeaffbdff8dd",
+  "results/extension/wid-school-1025.json": "034c30f490fe5630e95c445577b9602cc4ab5229b204099693e294d19987da08",
+  "results/extension/wid-school-1026.json": "cc474f63a2ceb88318b276b415cf84d026164c53b05d63f39ee3367b503f1913",
+  "results/extension/wid-school-1027.json": "fdf0504523cb82fb27b145b476739d4ed520aa32b5eba53c0191a7a863eaea4f",
+  "results/extension/wid-school-1028.json": "992f6c77346536a812bc4c58863c4d3247a3173147967d72401838b336cf29d9",
+  "results/extension/wid-school-1029.json": "5c29572e351764bcf79a541858334a380940a7833de81151336c1a3896fc1064",
+  "results/extension/wid-school-1030.json": "eaffbdc22a287a40b1d15c2d959111b9970e72c9997a709cd2693496c79f6377",
+  "results/extension/wid-school-1031.json": "149dba23f4d4eaa4b87ada0eab4e91ca609de744dfa5d516e324c248f0253183",
+  "results/extension/wid-school-1032.json": "2828a4c70c5302914d89d1f739c7d81546d6cf32ed3f5a53202dad0b051c1551",
+  "results/extension/wid-school-1033.json": "3d847d2687a329718e36bf89e4e59843ca86ddf40d79145647fe7ac7022e921d",
+  "results/extension/wid-school-1034.json": "19cd9dcc39449f0958f71260c47a60ce4c5fd318928ca682d36c64a761771e5f",
+  "results/extension/wid-school-1035.json": "38ee20207eea799440acc39744ba21f61309a1a91e1c382a3e4f07133543ab0c",
+  "results/extension/wid-school-1036.json": "10fc0bf406e8a7b606c21e2c4a4a45ab42c5651f30a0dc9a5065053c3ffb820e",
+  "results/extension/wid-student-1000.json": "de646b1e13791f3675966997d6f93213e17eee36bbc8b7be383e050cf61ffde9",
+  "results/extension/wid-student-1001.json": "e99b9ed86b2f60b69547651c0a0ec0a9de018d94714a873e29e7acea78b3c4ce",
+  "results/extension/wid-student-1002.json": "3f9443629ae0389f9da105f038f799d5c740a86373cb045aba04341e6c529008",
+  "results/extension/wid-student-1003.json": "946196f686d4861caff594d59748b50b539c6656a9f6da6479ae3146156415a3",
+  "results/extension/wid-student-1004.json": "12e76661cfeb50e9c9e32a537daade7a05693405cfca90aac67dabacc6c9681e",
+  "results/extension/wid-student-1005.json": "b2092d9d97f8e5040f23fce34e87cdc0ab596bccdf9a1b5a460ee73762e9cf7c",
+  "results/extension/wid-student-1006.json": "f628c992e2c6664272f2c91c6cb975f98384ec1bdebf919961cc0b9dc85b632f",
+  "results/extension/wid-student-1007.json": "de92ed5ffe5169d6da5b3d6d45776abc1a44e8b1a4804fc9738e01625a335dc6",
+  "results/extension/wid-student-1008.json": "363d6d9ad18ce642ca78d4620a10ef46fb48f765fb194693cb5e0a712525b946",
+  "results/extension/wid-student-1009.json": "4d80d0949601e2ba310f8522130c5e2c54a358f03eb1c5b3dfba276903f9a294",
+  "results/extension/wid-student-1010.json": "a6c3988937247325d65e79a886bd28721a6ab212cded7fd7e6a3eebe029276e9",
+  "results/extension/wid-student-1011.json": "aa2d66976f2758f60c6edb45c8df84aafd269a85267915fef54d4ea9e2bfeaae",
+  "results/extension/wid-student-1012.json": "9340154584b351de4d64710a768ebd2ecfc541d3d214bda8837e13d169e30810",
+  "results/extension/wid-student-1013.json": "00e56866bd7ad098f62b53d750bd90bf1d33a60e8ff037f5e3954db4fc478533",
+  "results/extension/wid-student-1014.json": "c2c8db738c1c1de680939b8abc04986829f1bac242d27203811da322eb65a596",
+  "results/extension/wid-student-1015.json": "9f250ab1667716b7e795ae827fc989a5411b55b6a8e86b78796c058735d45832",
+  "results/extension/wid-student-1016.json": "38262fd894611dfd99c8de3af5d990ea5e661d1b9888839deafcee0ec3a6116f",
+  "results/extension/wid-student-1017.json": "cab4665965945dcd3b4a5e9cf1580fffbefc54ab6f363e540b770a2085dc5b6b",
+  "results/extension/wid-student-1018.json": "d3f08dd7e3b6d78d11a9858048388158cd4e88de226b3092b94fd84721ad2eea",
+  "results/extension/wid-student-1019.json": "4cb77f501861a9748a4325c00b4b2878510369064b8f67859991ef5be619c038",
+  "results/extension/wid-student-1020.json": "3d64bee5e0852bc0293094708c83919ed7dcfb7792467c5541217b739affc20e",
+  "results/extension/wid-student-1021.json": "16dcfd33590761cf0ef0de0ea1980366440db9cc04dbe43df1745548f1e03f87",
+  "results/extension/wid-student-1022.json": "71bd17ba885a0fb45c10b5680ba4fec74a2e5fd1eff797bd4ec0ce806a37a4e4",
+  "results/extension/wid-student-1023.json": "46965fefbcbb4df3bf35cab50b90c186b7092d8d49d4383a12365a3d224d87a7",
+  "results/extension/wid-student-1024.json": "acc306822a9e2ba5c89fed7403d486bcbcaef183a52e5f3bb1e0721c052ad3e3",
+  "results/extension/wid-student-1025.json": "8d08b7b531dc209af5b42b1382ca71d4960574d446d7baa3f375e9dedc76ec60",
+  "results/extension/wid-student-1026.json": "c6edf1f2c599fbb962aa1d28fde10eb96f055106d2983393ad86084ba70da48d",
+  "results/extension/wid-student-1027.json": "94bf198617a23c6cc70fe9971ea52a3a1f3937419780817e8c0c4a5b500aed50",
+  "results/extension/wid-student-1028.json": "42da43bf1e63264c6eec00ddbcb957cc76714e24b7f51cc86324887979ed0d9d",
+  "results/extension/wid-student-1029.json": "d2f40a1207fb5898c523934f4d1a290d50e4c2f26ce55a37f207b47c12a88d52",
+  "results/extension/wid-student-1030.json": "e6ce397c3341d3b1813ccd94332c49736005314d89ac477afc14e5f3e36ff156",
+  "results/extension/wid-student-1031.json": "289532d3f7af3f5b550f2e967b870e71ae89c400d727e1a15757cf58fe9a2f8d",
+  "results/extension/wid-student-1032.json": "ea84c01e60d34ca103b03b1e97372ca1f004b50971c06404287588b104854e4e",
+  "results/extension/wid-student-1033.json": "cf65860637051309c382f270c7e81dbd5f590be0fc87d733499e94681b9f15ee",
+  "results/extension/wid-student-1034.json": "f11839ce2af7bae8a8fc9a46f651c4c123df5e38bcff815e603c0862175b6cb4",
+  "results/extension/wid-student-1035.json": "ca249f8a892b5724f17d4e0de7cb15a71773b2a3403873ea0c14100b31cb488c",
+  "results/extension/wid-student-1036.json": "68c9903806a1f72a4b59344f6cd29cd0c5c35553bdb250031da846461acf8126",
+  "results/extension/receipt-wid-school-1000.json.gz": "3f5a35bde82b653f8c8b6aa0b3df59e1cdc73e1a9117b32de9509c3da48b6e5b",
+  "results/extension/receipt-wid-school-1001.json.gz": "36307a2e63424f3863c7bec91f4b6bcc298a8a8013db2d00827773009a5fe4f7",
+  "results/extension/receipt-wid-school-1002.json.gz": "9cbde9d6bafb7780fd4a9b0f6f83421de929dea735eb6865427004d9733b9f04",
+  "results/extension/receipt-wid-school-1003.json.gz": "e40f60cddca885d8070792b5941f8fad21063f823266f5b66238fe8b191adc58",
+  "results/extension/receipt-wid-school-1004.json.gz": "a53517d51805072822b92096eb38846ee4a3130541f8aac05ef55cec4d3b5560",
+  "results/extension/receipt-wid-school-1005.json.gz": "da63cb7e7127fd63827c01f5a90aebc3ef73b8f5316207e5789fd7422139a9cb",
+  "results/extension/receipt-wid-school-1006.json.gz": "3844ef9897cae59fa9f56747e7b411bf9c396f0f2e11f5d5d4b662351c3ce4f4",
+  "results/extension/receipt-wid-school-1007.json.gz": "774f709e209cf0cde0bd4c0231aefb8dfe78b51e84105cb3389ec24360f79af5",
+  "results/extension/receipt-wid-school-1008.json.gz": "f5ab672817790786d77a92b75b283044bf82433171c71fd882285158791cabe3",
+  "results/extension/receipt-wid-school-1009.json.gz": "9b54453a11b12bb060b9dbe2d8f57ef976fe7bcad2040a21d1d0f4925e5cd68a",
+  "results/extension/receipt-wid-school-1010.json.gz": "5e9f50341228dda1f70c545362f54f8de30cc9f8f7aeafd60de319cf3c2c8106",
+  "results/extension/receipt-wid-school-1011.json.gz": "597ac09c9830e4f92ffa0f1502f048577e50c1b1ae71997f1885addc4df4a1ba",
+  "results/extension/receipt-wid-school-1012.json.gz": "e93eabcebf7e5171709c38feb2ab6b3ce8e524d9bbd3a80b1e8cc2038620b8f8",
+  "results/extension/receipt-wid-school-1013.json.gz": "7a1477d8bb8c158ed21e478e738d3a7fa460fdd3b1c8d42d22cf744b9e1d3ced",
+  "results/extension/receipt-wid-school-1014.json.gz": "da2f24e425ceee71c0c983d410f3c609c92f8e7a51915c559ecc955a6e226f02",
+  "results/extension/receipt-wid-school-1015.json.gz": "e53dd0951fac25389e6edb9c046fb2666bc328e82f04345117c6cb72e084ca97",
+  "results/extension/receipt-wid-school-1016.json.gz": "5b4e796eaaf665cd3fb40227d40d81cb299fb26608bad0a6b1b2a9f26018c68f",
+  "results/extension/receipt-wid-school-1017.json.gz": "1bb07e1edfe7d401bfbfb46b04417a8428f15dfa514d9cab4bc3a6f0f04a69d7",
+  "results/extension/receipt-wid-school-1018.json.gz": "360944182baeabc45fbd646a6e0b4149688e7e4ef4845a280df64d7821dfcdc5",
+  "results/extension/receipt-wid-school-1019.json.gz": "801d6bd1ab2da82607eda2738292f1decc1888e21817fe0f5f87337861db8bb1",
+  "results/extension/receipt-wid-school-1020.json.gz": "cd78f4e45036e1137c10dba9e3c4c4d549ebda989cb3b3ddf467f6c4b9c50cd2",
+  "results/extension/receipt-wid-school-1021.json.gz": "4b82d7ae606d8dfe51d07412e4a430d345302b5438697e027183e80fe0704f13",
+  "results/extension/receipt-wid-school-1022.json.gz": "45785e09dd57cf115790e4fea9eca74028b0f263b73fbeb64070db6424c2eb81",
+  "results/extension/receipt-wid-school-1023.json.gz": "86aaba82146eb3e01167fc7b1ef13f40e4bf50a32c2e20afa51db94a1d705d89",
+  "results/extension/receipt-wid-school-1024.json.gz": "7d6ad375a7e9c8181e7704c00ac0bda3f908a882cdb76784f97ff01c790b6381",
+  "results/extension/receipt-wid-school-1025.json.gz": "18d31638abda05e166f803b296c5e42224c5bbbd7205a03641d1566c1150ec61",
+  "results/extension/receipt-wid-school-1026.json.gz": "d3516d7e016df263a49b22434967750e5abd54ea094ee2d680100317dcd530c6",
+  "results/extension/receipt-wid-school-1027.json.gz": "cf8e164d53ccab165e87b2ece213287b349397a01b915fc37c9c3a7f36dd1775",
+  "results/extension/receipt-wid-school-1028.json.gz": "75a935b0aa3aba58ce69a12dabf91865e240701ecd52400b576e43ae1e9aa857",
+  "results/extension/receipt-wid-school-1029.json.gz": "6efb35e4179833b0191a1c0047fe19c4e901b034d39865784de77ec967bc1d85",
+  "results/extension/receipt-wid-school-1030.json.gz": "5fd15e4374bb58ddd2066ea84e085e8daad33c63edb1ed46df6dda9396a3da75",
+  "results/extension/receipt-wid-school-1031.json.gz": "bf20e84224a49926bbdeb519c0e55c62f99d83e9dc72cfcc58b5e39b8bb9eeda",
+  "results/extension/receipt-wid-school-1032.json.gz": "33cdc5083162396326f4513f4588fcfb9c0280491c1643454c902f4e419e1828",
+  "results/extension/receipt-wid-school-1033.json.gz": "d42789aeb15364f132b86a087bf21aeaec906c93d06e1ad0d3fdb792de517692",
+  "results/extension/receipt-wid-school-1034.json.gz": "b745867aa01448a2176cceb7009bc041f9007f20e2edb148da30be1fdc6864a5",
+  "results/extension/receipt-wid-school-1035.json.gz": "da09dec7bdba8ae2fb03b1958eb82e19f551995e6eefa89126c03653dfcdd609",
+  "results/extension/receipt-wid-school-1036.json.gz": "036c2e6400321e865653224bca9a592a4719a0f7beb591d041aa7bbbd836d56d",
+  "results/extension/receipt-wid-student-1000.json.gz": "b57f7ae2d7821a05d15c70418e6ebe208a4aa82561937dc496b91275ae14d33e",
+  "results/extension/receipt-wid-student-1001.json.gz": "ece7ea6e92b34197529bc5831bbfd156000eafa2ea43bf176da1fd71c58a40f7",
+  "results/extension/receipt-wid-student-1002.json.gz": "c88962273f1ce3a03f8b51452438b07b18897e20b533050dfa0dcc1a851609a9",
+  "results/extension/receipt-wid-student-1003.json.gz": "95f8d87074f5d226ba342b3cc18c0092106a99f0d7014e10f5181449dfb6bae5",
+  "results/extension/receipt-wid-student-1004.json.gz": "028f8f100d2e1fdd3a439a44911b39d31a030b552bb2d3044277f97d96b75d6a",
+  "results/extension/receipt-wid-student-1005.json.gz": "45fdf6aa50b5cda4aca44f2b69ab4cc9b8cbed12810e626bccafb4ab2f392d0c",
+  "results/extension/receipt-wid-student-1006.json.gz": "f234a80a5ddb5959b3b3a551fc1c58bf2f4342e8b8eb7b28bdf0d5eee398f84f",
+  "results/extension/receipt-wid-student-1007.json.gz": "b93aecd43659c04d58c2ef085b86ef135f69281e7454b3abde3dad38b82226e5",
+  "results/extension/receipt-wid-student-1008.json.gz": "f8722699967b8db818105b781ee4c91b65d576764fe3ee9072b050d1a5439d36",
+  "results/extension/receipt-wid-student-1009.json.gz": "713f618b32716b8c68a4a35aa06cc5970a2ccc6d3b743d57f808681aa95a9852",
+  "results/extension/receipt-wid-student-1010.json.gz": "a83e227e3230c5a643b600d107ec505156c06e3ab2fd801c34d5d44f54ff15bf",
+  "results/extension/receipt-wid-student-1011.json.gz": "c528aee65729da584a19a73ffd898117398523e701ebd2738bbc82e200b3f6f9",
+  "results/extension/receipt-wid-student-1012.json.gz": "1c47f604a42f269808befd7d1eb7e734d712bd1eaa30cd6772f8be0beae862af",
+  "results/extension/receipt-wid-student-1013.json.gz": "689873e97cd07346da57000431ccc495ac66f032051b6bd52ee2b3d3732b8c98",
+  "results/extension/receipt-wid-student-1014.json.gz": "b081854cff612bd9060ae509c352ac264bcf0afd73b52802dba454f5fd36fd27",
+  "results/extension/receipt-wid-student-1015.json.gz": "443b0b5cf8ba25896bed475e3569707e842da15be705f302bb071fe048bd1f3e",
+  "results/extension/receipt-wid-student-1016.json.gz": "51d292b3d8af492f5b9e4eab91c7ef9e04aa8bcdd9c940655d33c696f544d63f",
+  "results/extension/receipt-wid-student-1017.json.gz": "97d22a924dbf6c373c676d264d17395fc0b6daa47d530683e3c9e5a0a8e007ca",
+  "results/extension/receipt-wid-student-1018.json.gz": "a4527f8896df159333713c201dc006ed4d3b9edc980122fa5c79244b50726587",
+  "results/extension/receipt-wid-student-1019.json.gz": "ba4287c78c57e476625565060b356dbd7704dd16c18c8792a243c7e2c1e3fad7",
+  "results/extension/receipt-wid-student-1020.json.gz": "0d9301802a0fbc03649876990d418a0890310e5705d38507bc0689180938a779",
+  "results/extension/receipt-wid-student-1021.json.gz": "c65849535231ed2e9edc94271c8f273ad3840c7a00a932830bb23ad2e4500053",
+  "results/extension/receipt-wid-student-1022.json.gz": "c5708f0ed95115afb9b37bd7e534d007117605227bb6d3e66ac485f7d77920eb",
+  "results/extension/receipt-wid-student-1023.json.gz": "d9c2e7089e62def56369f02acbcf2ba962d15926939cbb40a4753a083818365f",
+  "results/extension/receipt-wid-student-1024.json.gz": "bd56f35a404220c45c071beff8a6a5788ee54cde12fa7cd348b58a3988f97e1d",
+  "results/extension/receipt-wid-student-1025.json.gz": "220eaf52768e48695bd57d28cef0e7b511084dd06e03536bf9d06a2f967102cd",
+  "results/extension/receipt-wid-student-1026.json.gz": "6d0a1a28cff90010a6b4b46b1847f54504aa1d105250b27d3deaefc5f7a0873f",
+  "results/extension/receipt-wid-student-1027.json.gz": "6ef371fa90269282c17f194dc1a19da3f2e26402bed66bc49c2e92dade0265de",
+  "results/extension/receipt-wid-student-1028.json.gz": "9df9924343a6e28cee7fa241a6fffa3c195a88a7e9594e3eafd1e0b8d47caf10",
+  "results/extension/receipt-wid-student-1029.json.gz": "d8ce6e865019d7194d1182155d7d8688421f3fdc52855d35537879bf704a6db4",
+  "results/extension/receipt-wid-student-1030.json.gz": "09d5f512cce313ff72c8f337906411721099b7566cb3bf057519225a8f878960",
+  "results/extension/receipt-wid-student-1031.json.gz": "5c9c6899f0de35a43f65f429ce0b0e487679018099f5083acd60489a39dfa663",
+  "results/extension/receipt-wid-student-1032.json.gz": "51cf4b5e504d6f923372f89bc54697486cbdf1b4d7aa40e4ef680a3b2cb7b6a4",
+  "results/extension/receipt-wid-student-1033.json.gz": "c3c5001159b7441808a8cf4875d6f5a92b1d2cf7e00ca77ee956060c783927ed",
+  "results/extension/receipt-wid-student-1034.json.gz": "4119a937860c9dbf286af2139865b53eb4bb5ff5a7727b8f5a78119e4520e44f",
+  "results/extension/receipt-wid-student-1035.json.gz": "4ffc2ede068fe4f9a06c92356781aa84186979188c7201b9fb877358b37c767b",
+  "results/extension/receipt-wid-student-1036.json.gz": "9dec1a585768c432bd53e3b44145d2d200cfae3c6bb202fd0acf8faa83b7cd59"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "seal: every sealed file hashes to results/freeze.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "release CSV sha256 equals PROTOCOL.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "74 gzip receipts: return code 0, no timeout, command names this split, seed and output, data hash",
+   "ok": true,
+   "detail": "74 receipts; problems: "
+  },
+  {
+   "name": "progress.jsonl: 74 lines, one per split and seed, all return code 0",
+   "ok": true,
+   "detail": "74 lines"
+  },
+  {
+   "name": "extension-run.json: exit code 0 and every listed output exists",
+   "ok": true,
+   "detail": "76 outputs, 0 missing"
+  },
+  {
+   "name": "74 repetition files present",
+   "ok": true,
+   "detail": "74 of 74"
+  },
+  {
+   "name": "file name matches task, split and seed inside",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "n is 936 and every array has 936 entries",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "student IDs equal the cohort rule set, no duplicates",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "label, school and Tx agree with the release CSV for every student",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "probabilities finite and inside [0, 1]",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "stored accuracy and average precision recomputed from probabilities",
+   "ok": true,
+   "detail": "0 mismatches over 370: "
+  },
+  {
+   "name": "cohort counts (936 students, 44 schools, 494 positive, 426 with Tx = 1)",
+   "ok": true,
+   "detail": "936 students, 44 schools, 494 positive, 426 Tx = 1; CSV rows 6803, both targets 946"
+  },
+  {
+   "name": "school split: each school in one fold; both splits use 5 folds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "student split: fold sizes 187, 187, 187, 187, 188",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fresh fold assignment per seed (37 distinct partitions per split)",
+   "ok": true,
+   "detail": "{\"school\": 37, \"student\": 37}"
+  },
+  {
+   "name": "endpoint seeds and completed counts",
+   "ok": true,
+   "detail": "{\"school\": 37, \"student\": 37}"
+  },
+  {
+   "name": "school: mean accuracy and average precision per model",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "school.maskmlp_vs_mlp_indicator: mean, SD, t interval, share, discordant median, per-seed diffs, verdict",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "school.maskmlp_vs_mlp_indicator: school-cluster bootstrap ends within 0.002 (independent RNG stream)",
+   "ok": true,
+   "detail": "recomputed [-0.00132, 0.01119], reported [-0.00132, 0.01119]"
+  },
+  {
+   "name": "school.maskmlp_vs_mlp_indicator: identity mean gap equals difference of mean accuracies",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "school.mechanism_all_rows_vs_labeled_only: mean, SD, t interval, share, discordant median, per-seed diffs, verdict",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "school.mechanism_all_rows_vs_labeled_only: school-cluster bootstrap ends within 0.002 (independent RNG stream)",
+   "ok": true,
+   "detail": "recomputed [-0.00081, 0.00873], reported [-0.00081, 0.00873]"
+  },
+  {
+   "name": "school.mechanism_all_rows_vs_labeled_only: identity mean gap equals difference of mean accuracies",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "school.intervention_subgroup: mean, SD, t interval, share, discordant median, per-seed diffs, verdict",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "school.intervention_subgroup: school-cluster bootstrap ends within 0.002 (independent RNG stream)",
+   "ok": true,
+   "detail": "recomputed [-0.00437, 0.01087], reported [-0.00437, 0.01087]"
+  },
+  {
+   "name": "school.intervention_subgroup: identity mean gap equals difference of mean accuracies",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "school.maskmlp_vs_xgboost: mean, SD, t interval, share, discordant median, per-seed diffs, verdict",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "school.maskmlp_vs_xgboost: school-cluster bootstrap ends within 0.002 (independent RNG stream)",
+   "ok": true,
+   "detail": "recomputed [-0.012, 0.03794], reported [-0.012, 0.03794]"
+  },
+  {
+   "name": "school.maskmlp_vs_xgboost: identity mean gap equals difference of mean accuracies",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "student: mean accuracy and average precision per model",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "student.maskmlp_vs_mlp_indicator: mean, SD, t interval, share, discordant median, per-seed diffs, verdict",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "student.maskmlp_vs_mlp_indicator: school-cluster bootstrap ends within 0.002 (independent RNG stream)",
+   "ok": true,
+   "detail": "recomputed [-0.00569, 0.00935], reported [-0.00569, 0.00935]"
+  },
+  {
+   "name": "student.maskmlp_vs_mlp_indicator: identity mean gap equals difference of mean accuracies",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "student.mechanism_all_rows_vs_labeled_only: mean, SD, t interval, share, discordant median, per-seed diffs, verdict",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "student.mechanism_all_rows_vs_labeled_only: school-cluster bootstrap ends within 0.002 (independent RNG stream)",
+   "ok": true,
+   "detail": "recomputed [-0.00327, 0.0038], reported [-0.00327, 0.0038]"
+  },
+  {
+   "name": "student.mechanism_all_rows_vs_labeled_only: identity mean gap equals difference of mean accuracies",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "student.intervention_subgroup: mean, SD, t interval, share, discordant median, per-seed diffs, verdict",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "student.intervention_subgroup: school-cluster bootstrap ends within 0.002 (independent RNG stream)",
+   "ok": true,
+   "detail": "recomputed [-0.00857, 0.01425], reported [-0.00857, 0.01425]"
+  },
+  {
+   "name": "student.intervention_subgroup: identity mean gap equals difference of mean accuracies",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "student.maskmlp_vs_xgboost: mean, SD, t interval, share, discordant median, per-seed diffs, verdict",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "student.maskmlp_vs_xgboost: school-cluster bootstrap ends within 0.002 (independent RNG stream)",
+   "ok": true,
+   "detail": "recomputed [-0.01426, 0.027], reported [-0.01426, 0.027]"
+  },
+  {
+   "name": "student.maskmlp_vs_xgboost: identity mean gap equals difference of mean accuracies",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity per repetition: gap times n equals a-only minus b-only correct students",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap two per-seed gaps in endpoint.json",
+   "rejected": true,
+   "caught_by": [
+    "school.maskmlp_vs_mlp_indicator: mean, SD, t interval, share, discordant median, per-seed diffs, verdict"
+   ]
+  },
+  {
+   "name": "reorder: shuffle one model's predictions against the student rows",
+   "rejected": true,
+   "caught_by": [
+    "stored accuracy and average precision recomputed from probabilities",
+    "school: mean accuracy and average precision per model",
+    "school.maskmlp_vs_mlp_indicator: mean, SD, t interval, share, discordant median, per-seed diffs, verdict"
+   ]
+  },
+  {
+   "name": "score change: one stored repetition accuracy raised by one student",
+   "rejected": true,
+   "caught_by": [
+    "stored accuracy and average precision recomputed from probabilities"
+   ]
+  },
+  {
+   "name": "score change: primary mean gap in endpoint.json raised by 0.001",
+   "rejected": true,
+   "caught_by": [
+    "school.maskmlp_vs_mlp_indicator: mean, SD, t interval, share, discordant median, per-seed diffs, verdict"
+   ]
+  },
+  {
+   "name": "membership change: one student ID replaced by an ID outside the cohort",
+   "rejected": true,
+   "caught_by": [
+    "student IDs equal the cohort rule set, no duplicates",
+    "label, school and Tx agree with the release CSV for every student"
+   ]
+  },
+  {
+   "name": "membership change: one student dropped from one repetition",
+   "rejected": true,
+   "caught_by": [
+    "n is 936 and every array has 936 entries",
+    "student IDs equal the cohort rule set, no duplicates",
+    "stored accuracy and average precision recomputed from probabilities"
+   ]
+  },
+  {
+   "name": "label flip: one student's label flipped in one repetition",
+   "rejected": true,
+   "caught_by": [
+    "label, school and Tx agree with the release CSV for every student",
+    "stored accuracy and average precision recomputed from probabilities",
+    "school: mean accuracy and average precision per model"
+   ]
+  },
+  {
+   "name": "split corruption: one student moved to another fold than the rest of the school",
+   "rejected": true,
+   "caught_by": [
+    "school split: each school in one fold; both splits use 5 folds"
+   ]
+  },
+  {
+   "name": "identity: two repetition files swapped between seeds",
+   "rejected": true,
+   "caught_by": [
+    "file name matches task, split and seed inside",
+    "school.maskmlp_vs_mlp_indicator: mean, SD, t interval, share, discordant median, per-seed diffs, verdict",
+    "school.mechanism_all_rows_vs_labeled_only: mean, SD, t interval, share, discordant median, per-seed diffs, verdict"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.004995379995379992,
+  "primary": {
+   "repetitions": 37,
+   "mean_diff": 0.004995379995379992,
+   "sd_diff": 0.015062995533548163,
+   "ci95": [
+    -2.6872760044706692e-05,
+    0.010017632750804691
+   ],
+   "half_width": 0.005022252755424699,
+   "share_positive": 0.5945945945945946,
+   "higher_equal_lower": [
+    22,
+    2,
+    13
+   ],
+   "discordant_median": 162.0,
+   "school_bootstrap_ci95": [
+    -0.0013153486405969024,
+    0.011188410318616969
+   ],
+   "verdict": "inconclusive (precision floor not met)"
+  },
+  "secondary": {
+   "school.mechanism_all_rows_vs_labeled_only": {
+    "mean_diff": 0.003667128667128669,
+    "ci95": [
+     -0.0007338288036931209,
+     0.008068086137950459
+    ],
+    "half_width": 0.00440095747082179,
+    "verdict": "tie",
+    "school_bootstrap_ci95": [
+     -0.0008140090225313302,
+     0.008728376231067293
+    ]
+   },
+   "school.intervention_subgroup": {
+    "mean_diff": 0.00367973607410227,
+    "ci95": [
+     -0.0027967878360924416,
+     0.010156259984296982
+    ],
+    "half_width": 0.006476523910194712,
+    "verdict": "inconclusive (precision floor not met)",
+    "school_bootstrap_ci95": [
+     -0.004367399705374106,
+     0.010870679243567416
+    ]
+   },
+   "school.maskmlp_vs_xgboost": {
+    "mean_diff": 0.013600138600138612,
+    "ci95": [
+     0.008176621351701517,
+     0.019023655848575707
+    ],
+    "half_width": 0.005423517248437096,
+    "verdict": "inconclusive (precision floor not met)",
+    "school_bootstrap_ci95": [
+     -0.012002567083212247,
+     0.037938793566321426
+    ]
+   },
+   "student.maskmlp_vs_mlp_indicator": {
+    "mean_diff": 0.002021252021252026,
+    "ci95": [
+     -0.00201827328076941,
+     0.006060777323273462
+    ],
+    "half_width": 0.004039525302021436,
+    "verdict": "tie",
+    "school_bootstrap_ci95": [
+     -0.00569435739571223,
+     0.009352929446223648
+    ]
+   },
+   "student.mechanism_all_rows_vs_labeled_only": {
+    "mean_diff": 0.00017325017325017263,
+    "ci95": [
+     -0.003433646754461269,
+     0.0037801471009616143
+    ],
+    "half_width": 0.0036068969277114416,
+    "verdict": "tie",
+    "school_bootstrap_ci95": [
+     -0.003270834480543518,
+     0.0038005821436053948
+    ]
+   },
+   "student.intervention_subgroup": {
+    "mean_diff": 0.003425961172440047,
+    "ci95": [
+     -0.0023977607601213297,
+     0.009249683105001424
+    ],
+    "half_width": 0.005823721932561377,
+    "verdict": "inconclusive (precision floor not met)",
+    "school_bootstrap_ci95": [
+     -0.008568586904287788,
+     0.014245819746062583
+    ]
+   },
+   "student.maskmlp_vs_xgboost": {
+    "mean_diff": 0.006294756294756287,
+    "ci95": [
+     0.0009286452724231054,
+     0.01166086731708947
+    ],
+    "half_width": 0.005366111022333182,
+    "verdict": "inconclusive (precision floor not met)",
+    "school_bootstrap_ci95": [
+     -0.01426495181158466,
+     0.026998037641601993
+    ]
+   }
+  },
+  "mean_accuracy": {
+   "school": {
+    "logreg": 0.6060579810579809,
+    "xgboost": 0.6047008547008547,
+    "mlp_indicator": 0.6133056133056133,
+    "maskmlp": 0.6183009933009932,
+    "maskmlp_labeled_pretrain": 0.6146338646338646
+   },
+   "student": {
+    "logreg": 0.615038115038115,
+    "xgboost": 0.6226611226611227,
+    "mlp_indicator": 0.6269346269346269,
+    "maskmlp": 0.628955878955879,
+    "maskmlp_labeled_pretrain": 0.6287826287826288
+   }
+  },
+  "mean_average_precision": {
+   "school": {
+    "logreg": 0.6358466858799815,
+    "xgboost": 0.6337886021677288,
+    "mlp_indicator": 0.6094210070845865,
+    "maskmlp": 0.6155567012200764,
+    "maskmlp_labeled_pretrain": 0.6137160711965018
+   },
+   "student": {
+    "logreg": 0.6572057189017416,
+    "xgboost": 0.6712782379140331,
+    "mlp_indicator": 0.6520712005528633,
+    "maskmlp": 0.6581892392302583,
+    "maskmlp_labeled_pretrain": 0.6569203897360765
+   }
+  },
+  "xgboost_trees": {
+   "folds": 370,
+   "min": 3,
+   "max": 267,
+   "median": 70.0
+  },
+  "pretraining_ranges": {
+   "maskmlp": {
+    "final_loss": [
+     2.458793005644111e-06,
+     1.685270581219811e-05
+    ],
+    "embedding_sd": [
+     0.008234847337007523,
+     0.07796517014503479
+    ]
+   },
+   "maskmlp_labeled_pretrain": {
+    "final_loss": [
+     0.00022749992785975337,
+     0.00048463934217579663
+    ],
+    "embedding_sd": [
+     0.0039609274826943874,
+     0.01996312104165554
+    ]
+   }
+  }
+ },
+ "notes": [
+  "Verdict rule 'interval above 0 and reaching 0.01' is read as the upper end at or above 0.01; no recorded comparison has its lower end above 0, so no verdict depends on this reading.",
+  "The eight reading columns are not named in PROTOCOL.md; the cohort check tests the eight reading scores among the 16 inputs and passes only if that rule selects exactly the IDs in the files."
+ ]
+}
